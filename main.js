@@ -32,7 +32,7 @@ function Cetak() {
   for (let i = 0; i < databarang.length; i++) {
     let harga = databarang[i]
     total += harga
-    output += "barang ke-" + (i + i) + ":Rp" + rupiah(harga) + "<br>"
+    output += "barang ke-" + (1 + i) + ":Rp" + rupiah(harga) + "<br>"
   }
   
   // HITUNG DISKON
