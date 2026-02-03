@@ -1,5 +1,5 @@
 let databarang = [] //array global untuk menyimpan data barang 
-document.getElementById("hasil").innerHTML=""
+document.getElementById("hasil").innerHTML = ""
 
 // fungsi format rupiah 1.000.000
 function rupiah(angka) {
@@ -20,10 +20,44 @@ function process() {
     databarang.push(harga)
   }
   
-  document.getElementById("cetak"),disabled=false
+  document.getElementById("Cetak").
+  disabled = false
   
-  document.getElementById("hasil").innerHTML = "data barang berhasil diinput. (jumlah barang:"+databarang. length+")"
+  document.getElementById("hasil").innerHTML = "data barang berhasil diinput. (jumlah barang:" + databarang.length + ")"
 }
-function cetak() {
-  // Tab to edit
+
+function Cetak() {
+  let total = 0
+  let output = ""
+  for (let i = 0; i < databarang.length; i++) {
+    let harga = databarang[i]
+    total += harga
+    output += "barang ke-" + (i + i) + ":Rp" + rupiah(harga) + "<br>"
+  }
+  
+  // HITUNG DISKON
+  let diskon = 0
+  if (total > 500000) {
+    diskon = total * 0.2
+  }
+  
+  let setelahDiskon = total - diskon
+  
+  // HITUNG PPN
+  let ppn = setelahDiskon * 0.1
+  
+  // TOTAL BAYAR
+  let totalBayar = setelahDiskon + ppn
+  
+  // OUTPUT RINGKASAN
+  output += `
+    <div class="ringkasan">
+      Total belanja: Rp ${rupiah(total)}<br>
+      Diskon: Rp ${rupiah(diskon)}<br>
+      PPN 10%: Rp ${rupiah(ppn)}<br>
+      Total bayar: Rp ${rupiah(totalBayar)}
+    </div>
+  `
+  
+  document.getElementById("hasil").innerHTML = output
 }
